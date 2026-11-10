@@ -16,12 +16,12 @@ export const magazines = [
         category: 'Annual Magazine',
         publishedDate: '2026-01-01',
         featured: false,
-        totalPages: 'TBD',
-        coverImage: '/magazines/harmony-2026/harmony-2026_page-0001.webp',
-        description: 'Explore Harmony 2026 — the annual college magazine of Guru Nanak Dev Engineering College, Ludhiana.',
+        totalPages: 116,
+        coverImage: '/magazines/harmony-2026/harmony-2026_page-0001.jpg',
+        description: 'Explore Harmony 2026 — the annual college magazine of Guru Nanak Dev Engineering College, Ludhiana. Featuring stories, achievements, creativity, and memories from the GNDEC community.',
         path: '/magazine/harmony-2026',
-        pages: [],
-        comingSoon: true
+        pages: generatePages('harmony-2026', 116, 4),
+        comingSoon: false
     },
     {
         id: 'harmony-2025',

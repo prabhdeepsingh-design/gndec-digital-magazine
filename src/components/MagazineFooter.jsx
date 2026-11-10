@@ -12,7 +12,7 @@ export default function MagazineFooter() {
             <p className="footer-brand-subtitle">Annual College Magazine</p>
             <p className="footer-brand-desc">Guru Nanak Dev Engineering College, Ludhiana</p>
           </div>
-          
+
           <div className="footer-nav-section">
             <h4 className="footer-heading">Explore</h4>
             <nav className="footer-links">
@@ -31,9 +31,9 @@ export default function MagazineFooter() {
             </nav>
           </div>
         </div>
-        
+
         <div className="footer-bottom editorial-footer-bottom">
-          <p>&copy; 2026 HARMONY — Guru Nanak Dev Engineering College, Ludhiana</p>
+          <p>&copy; HARMONY — Guru Nanak Dev Engineering College, Ludhiana</p>
           <p className="footer-bottom-credit">Designed & maintained by <a href="https://manrashproductions.com" target="_blank" rel="noopener noreferrer">Manrash Productions</a></p>
         </div>
       </div>
