@@ -35,7 +35,6 @@ export default function FeaturedMagazine({ magazine, showArchiveLink = false }) 
             <h2 id="featured-edition-heading" className="featured-title">
               {magazine.title}
             </h2>
-            <p className="featured-subtitle">{magazine.subtitle}</p>
             <p className="featured-desc">{magazine.description}</p>
 
             <div className="featured-meta-grid featured-meta-grid-two">

@@ -55,7 +55,6 @@ export default function MagazineCard({ magazine, editionIndex, totalEditions }) 
             <Link to={magazine.path}>{magazine.title}</Link>
           )}
         </h3>
-        <p className="card-year">{magazine.subtitle}</p>
 
         <div className="card-action-row">
           {isComingSoon ? (

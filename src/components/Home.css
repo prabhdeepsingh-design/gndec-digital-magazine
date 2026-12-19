@@ -669,7 +669,7 @@
   line-height: 1.02;
   letter-spacing: -0.015em;
   color: var(--color-charcoal);
-  margin: 0 0 10px 0;
+  margin: 0 0 24px 0;
 }
 
 .featured-subtitle {
@@ -998,7 +998,7 @@
   font-weight: 500;
   line-height: 1.15;
   color: var(--color-charcoal);
-  margin: 0 0 6px 0;
+  margin: 0 0 16px 0;
 }
 
 .card-title a {
