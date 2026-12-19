@@ -17,7 +17,6 @@ export default function HeroSection({ featured }) {
         />
       </picture>
       <div className="hero-scrim-top" aria-hidden="true" />
-      <div className="hero-scrim-bottom" aria-hidden="true" />
 
       <div className="container hero-overlay-inner">
         <div className="hero-masthead hero-masthead-overlay fade-in">
@@ -37,11 +36,6 @@ export default function HeroSection({ featured }) {
             </Link>
           </div>
         </div>
-      </div>
-
-      <div className="container hero-caption-bar fade-in-delay-2">
-        <span className="hero-caption-label">Campus View</span>
-        <span>Guru Nanak Dev Engineering College, Gill Park, Ludhiana</span>
       </div>
     </section>
   );

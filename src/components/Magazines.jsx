@@ -8,7 +8,6 @@ import './Home.css';
 
 export default function Magazines() {
   const featured = magazines.find(m => m.featured) || magazines[0];
-  const published = magazines.filter(m => !m.comingSoon);
 
   return (
     <div className="home-page">
@@ -16,22 +15,14 @@ export default function Magazines() {
       <main id="main-content">
         <section className="page-masthead" aria-labelledby="magazines-page-title">
           <div className="container">
-            <div className="page-masthead-grid fade-in">
-              <div>
-                <span className="eyebrow">Publication Archive</span>
-                <h1 id="magazines-page-title" className="page-masthead-title">
-                  Annual Editions
-                </h1>
-                <p className="page-masthead-subtitle">
-                  Explore the complete digital library of HARMONY — Guru Nanak Dev Engineering College’s annual publication.
-                </p>
-              </div>
-              <div className="page-masthead-stats">
-                <div className="masthead-stat">
-                  <span className="masthead-stat-value">{published.length}</span>
-                  <span className="masthead-stat-label">Editions</span>
-                </div>
-              </div>
+            <div className="fade-in">
+              <span className="eyebrow">Publication Archive</span>
+              <h1 id="magazines-page-title" className="page-masthead-title">
+                Annual Editions
+              </h1>
+              <p className="page-masthead-subtitle">
+                Explore the complete digital library of HARMONY — Guru Nanak Dev Engineering College’s annual publication.
+              </p>
             </div>
           </div>
         </section>

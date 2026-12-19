@@ -195,9 +195,10 @@
 }
 
 .header-container {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 16px 32px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 16px clamp(20px, 4vw, 56px);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -397,8 +398,8 @@
   min-height: clamp(640px, calc(100svh - 72px), 900px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(56px, 9vh, 96px) 0 24px;
+  justify-content: flex-start;
+  padding: clamp(56px, 9vh, 96px) 0 0;
   overflow: hidden;
   background-color: #cbdbe9;
 }
@@ -419,32 +420,20 @@
   display: block;
 }
 
-/* Soft Warm Ivory sky veil — guarantees high legibility while keeping sunset, palms & building crisp */
+/* Light editorial gradient veil — softens the photo behind the hero text so typography stands out */
 .hero-scrim-top {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg,
-      rgba(250, 249, 246, 0.86) 0%,
-      rgba(250, 249, 246, 0.68) 28%,
-      rgba(250, 249, 246, 0.36) 46%,
-      rgba(250, 249, 246, 0.04) 64%,
-      rgba(250, 249, 246, 0) 76%);
-}
-
-.hero-scrim-bottom {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 130px;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(0deg,
-      rgba(23, 20, 21, 0.56) 0%,
-      rgba(23, 20, 21, 0.2) 55%,
-      rgba(23, 20, 21, 0) 100%);
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 34%, rgba(250, 249, 246, 0.62) 0%, rgba(250, 249, 246, 0) 100%),
+    linear-gradient(180deg,
+      rgba(250, 249, 246, 0.94) 0%,
+      rgba(250, 249, 246, 0.84) 30%,
+      rgba(250, 249, 246, 0.62) 52%,
+      rgba(250, 249, 246, 0.28) 74%,
+      rgba(250, 249, 246, 0.14) 100%);
 }
 
 .hero-overlay-inner {
@@ -515,26 +504,6 @@
   background-color: var(--color-white);
   border-color: var(--color-burgundy);
   color: var(--color-burgundy);
-}
-
-.hero-caption-bar {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  font-size: 0.74rem;
-  letter-spacing: 0.05em;
-  color: rgba(250, 249, 246, 0.92);
-}
-
-.hero-caption-label {
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: var(--color-white);
 }
 
 /* Editorial Campus Figure (About Page) */
@@ -1345,7 +1314,7 @@
 
   .hero-section.hero-overlay-section {
     min-height: clamp(620px, 88svh, 780px);
-    padding: 48px 0 20px;
+    padding: 48px 0 0;
   }
 
   .hero-bg-image {
@@ -1354,13 +1323,6 @@
 
   .hero-overlay-inner {
     padding-bottom: 220px;
-  }
-
-  .hero-caption-bar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    font-size: 0.68rem;
   }
 
   .about-campus-frame {

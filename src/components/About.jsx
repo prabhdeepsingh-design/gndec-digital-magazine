@@ -35,10 +35,6 @@ export default function About() {
                   height="942"
                 />
               </div>
-              <figcaption className="editorial-caption">
-                <span className="editorial-caption-label">Guru Nanak Dev Engineering College</span>
-                <span>Gill Park, Gill Road, Ludhiana</span>
-              </figcaption>
             </figure>
           </div>
         </section>
