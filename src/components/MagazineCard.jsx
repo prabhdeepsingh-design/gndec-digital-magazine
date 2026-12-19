@@ -13,10 +13,8 @@ export default function MagazineCard({ magazine, editionIndex, totalEditions }) 
     <article className={`magazine-card ${isComingSoon ? 'coming-soon' : ''}`}>
       <div className="card-meta-top">
         <span>{issueNumber ? `Vol. ${issueNumber} · ${magazine.year}` : magazine.year}</span>
-        {magazine.featured ? (
+        {magazine.featured && (
           <span className="card-badge-current">Current</span>
-        ) : (
-          <span>{magazine.totalPages} Pages</span>
         )}
       </div>
 
@@ -57,9 +55,7 @@ export default function MagazineCard({ magazine, editionIndex, totalEditions }) 
             <Link to={magazine.path}>{magazine.title}</Link>
           )}
         </h3>
-        <p className="card-year">
-          {magazine.subtitle} · {magazine.totalPages} Pages
-        </p>
+        <p className="card-year">{magazine.subtitle}</p>
 
         <div className="card-action-row">
           {isComingSoon ? (

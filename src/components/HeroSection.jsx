@@ -4,17 +4,23 @@ import './Home.css';
 
 export default function HeroSection({ featured }) {
   return (
-    <section className="hero-section" aria-label="HARMONY masthead">
-      <div className="container">
-        <div className="hero-meta-bar fade-in">
-          <span>Guru Nanak Dev Engineering College, Ludhiana</span>
-          <span className="hero-meta-hide-mobile">Annual College Magazine</span>
-          {featured && (
-            <span className="hero-meta-accent">Current Edition · {featured.year}</span>
-          )}
-        </div>
+    <section className="hero-section hero-overlay-section" aria-label="HARMONY masthead">
+      <picture className="hero-bg-picture" aria-hidden="true">
+        <source media="(max-width: 1024px)" srcSet="/images/gndec-campus-hero-desktop.webp" />
+        <img
+          src="/images/gndec-campus-wide.webp"
+          alt=""
+          className="hero-bg-image"
+          width="1413"
+          height="942"
+          fetchPriority="high"
+        />
+      </picture>
+      <div className="hero-scrim-top" aria-hidden="true" />
+      <div className="hero-scrim-bottom" aria-hidden="true" />
 
-        <div className="hero-masthead fade-in-delay-1">
+      <div className="container hero-overlay-inner">
+        <div className="hero-masthead hero-masthead-overlay fade-in">
           <h1 className="hero-main-title">HARMONY</h1>
           <p className="hero-keywords">Ideas · Creativity · Achievement · Expression</p>
           <p className="hero-description">
@@ -26,28 +32,16 @@ export default function HeroSection({ featured }) {
                 Read {featured.title} <span aria-hidden="true">→</span>
               </Link>
             )}
-            <Link to="/#magazines" className="btn-secondary">
+            <Link to="/#magazines" className="btn-secondary hero-btn-glass">
               Explore Archive
             </Link>
           </div>
         </div>
+      </div>
 
-        <figure className="hero-figure fade-in-delay-2">
-          <div className="hero-image-frame">
-            <img
-              src="/images/gndec-campus-wide.webp"
-              alt="Guru Nanak Dev Engineering College campus lawn, palm trees, fountain, and main building at dusk"
-              className="hero-campus-image"
-              width="1413"
-              height="942"
-              fetchPriority="high"
-            />
-          </div>
-          <figcaption className="editorial-caption">
-            <span className="editorial-caption-label">Campus View</span>
-            <span>Guru Nanak Dev Engineering College, Gill Park, Ludhiana</span>
-          </figcaption>
-        </figure>
+      <div className="container hero-caption-bar fade-in-delay-2">
+        <span className="hero-caption-label">Campus View</span>
+        <span>Guru Nanak Dev Engineering College, Gill Park, Ludhiana</span>
       </div>
     </section>
   );

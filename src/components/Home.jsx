@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import MagazineHeader from './MagazineHeader';
 import HeroSection from './HeroSection';
-import FeaturedMagazine from './FeaturedMagazine';
 import MagazineGrid from './MagazineGrid';
 import MagazineFooter from './MagazineFooter';
 import { magazines } from '../data/magazines';
@@ -39,8 +38,6 @@ export default function Home() {
       <MagazineHeader />
       <main id="main-content">
         <HeroSection featured={featured} />
-
-        <FeaturedMagazine magazine={featured} showArchiveLink />
 
         <section className="editorial-intro-section" aria-labelledby="editorial-note-heading">
           <div className="container">

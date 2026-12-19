@@ -12,7 +12,7 @@
   font-family: var(--font-sans);
 }
 
-.home-page > main {
+.home-page>main {
   flex: 1;
 }
 
@@ -93,9 +93,9 @@
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background-color 0.25s var(--ease-editorial),
-              color 0.25s var(--ease-editorial),
-              border-color 0.25s var(--ease-editorial),
-              transform 0.25s var(--ease-editorial);
+    color 0.25s var(--ease-editorial),
+    border-color 0.25s var(--ease-editorial),
+    transform 0.25s var(--ease-editorial);
 }
 
 .btn-primary {
@@ -148,8 +148,8 @@
   padding-bottom: 4px;
   border-bottom: 1px solid rgba(101, 20, 33, 0.35);
   transition: color 0.2s var(--ease-editorial),
-              border-color 0.2s var(--ease-editorial),
-              gap 0.25s var(--ease-editorial);
+    border-color 0.2s var(--ease-editorial),
+    gap 0.25s var(--ease-editorial);
 }
 
 .editorial-link:hover {
@@ -164,6 +164,7 @@
     opacity: 0;
     transform: translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -307,8 +308,8 @@
   border: 1px solid rgba(101, 20, 33, 0.45);
   border-radius: var(--radius-sm);
   transition: background-color 0.22s var(--ease-editorial),
-              color 0.22s var(--ease-editorial),
-              border-color 0.22s var(--ease-editorial);
+    color 0.22s var(--ease-editorial),
+    border-color 0.22s var(--ease-editorial);
 }
 
 .nav-cta:hover {
@@ -389,47 +390,88 @@
   width: 100%;
 }
 
-/* ── Hero Section — Front Cover Masthead ─────────────────── */
-.hero-section {
-  background-color: var(--color-ivory);
-  padding: 40px 0 80px;
-}
-
-.hero-meta-bar {
+/* ── Hero Section — Full-Bleed Campus Cover with Overlay ─── */
+.hero-section.hero-overlay-section {
+  position: relative;
+  width: 100%;
+  min-height: clamp(640px, calc(100svh - 72px), 900px);
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 0;
-  border-top: 1px solid var(--color-border-strong);
-  border-bottom: 1px solid var(--color-border-strong);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-  margin-bottom: 52px;
+  padding: clamp(56px, 9vh, 96px) 0 24px;
+  overflow: hidden;
+  background-color: #cbdbe9;
 }
 
-.hero-meta-accent {
-  color: var(--color-burgundy);
+.hero-bg-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 74%;
+  display: block;
+}
+
+/* Soft Warm Ivory sky veil — guarantees high legibility while keeping sunset, palms & building crisp */
+.hero-scrim-top {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+      rgba(250, 249, 246, 0.86) 0%,
+      rgba(250, 249, 246, 0.68) 28%,
+      rgba(250, 249, 246, 0.36) 46%,
+      rgba(250, 249, 246, 0.04) 64%,
+      rgba(250, 249, 246, 0) 76%);
+}
+
+.hero-scrim-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 130px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(0deg,
+      rgba(23, 20, 21, 0.56) 0%,
+      rgba(23, 20, 21, 0.2) 55%,
+      rgba(23, 20, 21, 0) 100%);
+}
+
+.hero-overlay-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: clamp(190px, 28vh, 300px);
 }
 
 .hero-masthead {
   text-align: center;
-  max-width: 920px;
-  margin: 0 auto 56px;
+  max-width: 860px;
+  margin: 0 auto;
 }
 
 .hero-main-title {
   font-family: var(--font-serif);
-  font-size: clamp(3.8rem, 11.5vw, 8.6rem);
+  font-size: clamp(3.6rem, 10.5vw, 7.8rem);
   font-weight: 500;
   line-height: 0.92;
   letter-spacing: 0.14em;
   color: var(--color-charcoal);
-  margin: 0 0 24px 0;
-  text-indent: 0.14em; /* optically centers letter-spacing */
+  margin: 0 0 18px 0;
+  text-indent: 0.14em;
+  /* optically centers letter-spacing */
+  text-shadow: 0 2px 24px rgba(250, 249, 246, 0.55);
 }
 
 .hero-keywords {
@@ -439,18 +481,18 @@
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--color-burgundy);
-  margin: 0 0 24px 0;
+  margin: 0 0 18px 0;
 }
 
 .hero-description {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.2rem, 2.1vw, 1.5rem);
-  font-weight: 400;
-  color: var(--color-ink-soft);
-  line-height: 1.55;
-  max-width: 54ch;
-  margin: 0 auto 36px;
+  font-size: clamp(1.18rem, 2vw, 1.48rem);
+  font-weight: 500;
+  color: var(--color-charcoal);
+  line-height: 1.48;
+  max-width: 52ch;
+  margin: 0 auto 28px;
 }
 
 .hero-actions {
@@ -458,36 +500,46 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
-/* Editorial Campus Panorama */
+.hero-btn-glass {
+  background-color: rgba(250, 249, 246, 0.84);
+  border-color: rgba(32, 33, 36, 0.28);
+  color: var(--color-charcoal);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hero-btn-glass:hover {
+  background-color: var(--color-white);
+  border-color: var(--color-burgundy);
+  color: var(--color-burgundy);
+}
+
+.hero-caption-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  color: rgba(250, 249, 246, 0.92);
+}
+
+.hero-caption-label {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+/* Editorial Campus Figure (About Page) */
 .hero-figure {
   margin: 0;
-}
-
-.hero-image-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-beige);
-  box-shadow: var(--shadow-photo);
-  aspect-ratio: 16 / 9;
-  max-height: 580px;
-  width: 100%;
-}
-
-.hero-campus-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 62%;
-  display: block;
-  transition: transform 1.2s var(--ease-editorial);
-}
-
-.hero-image-frame:hover .hero-campus-image {
-  transform: scale(1.02);
 }
 
 .editorial-caption {
@@ -674,6 +726,11 @@
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
   margin-bottom: 36px;
+}
+
+.featured-meta-grid-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 360px;
 }
 
 .featured-meta-item {
@@ -898,6 +955,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  min-height: 32px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--color-border-strong);
   margin-bottom: 18px;
@@ -1221,6 +1279,14 @@
 
 /* ── Responsive Layouts ──────────────────────────────────── */
 @media (max-width: 1024px) {
+  .hero-bg-image {
+    object-position: center bottom;
+  }
+
+  .hero-overlay-inner {
+    padding-bottom: clamp(230px, 34vw, 340px);
+  }
+
   .featured-spread {
     grid-template-columns: minmax(250px, 340px) 1fr;
     gap: 48px;
@@ -1257,6 +1323,7 @@
 }
 
 @media (max-width: 768px) {
+
   .container,
   .header-container {
     padding-left: 20px;
@@ -1276,27 +1343,26 @@
     display: flex;
   }
 
-  .hero-section {
-    padding: 24px 0 64px;
+  .hero-section.hero-overlay-section {
+    min-height: clamp(620px, 88svh, 780px);
+    padding: 48px 0 20px;
   }
 
-  .hero-meta-bar {
+  .hero-bg-image {
+    object-position: center bottom;
+  }
+
+  .hero-overlay-inner {
+    padding-bottom: 220px;
+  }
+
+  .hero-caption-bar {
     flex-direction: column;
-    text-align: center;
-    gap: 6px;
-    margin-bottom: 36px;
-    font-size: 0.62rem;
+    align-items: flex-start;
+    gap: 2px;
+    font-size: 0.68rem;
   }
 
-  .hero-meta-bar .hero-meta-hide-mobile {
-    display: none;
-  }
-
-  .hero-masthead {
-    margin-bottom: 40px;
-  }
-
-  .hero-image-frame,
   .about-campus-frame {
     aspect-ratio: 4 / 3;
   }

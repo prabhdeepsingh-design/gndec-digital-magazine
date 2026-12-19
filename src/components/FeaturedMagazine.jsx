@@ -38,14 +38,10 @@ export default function FeaturedMagazine({ magazine, showArchiveLink = false }) 
             <p className="featured-subtitle">{magazine.subtitle}</p>
             <p className="featured-desc">{magazine.description}</p>
 
-            <div className="featured-meta-grid">
+            <div className="featured-meta-grid featured-meta-grid-two">
               <div className="featured-meta-item">
                 <span className="featured-meta-label">Year</span>
                 <span className="featured-meta-value">{magazine.year}</span>
-              </div>
-              <div className="featured-meta-item">
-                <span className="featured-meta-label">Length</span>
-                <span className="featured-meta-value">{magazine.totalPages} Pages</span>
               </div>
               <div className="featured-meta-item">
                 <span className="featured-meta-label">Format</span>

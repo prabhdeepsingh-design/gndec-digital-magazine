@@ -8,8 +8,7 @@ import './Home.css';
 
 export default function Magazines() {
   const featured = magazines.find(m => m.featured) || magazines[0];
-  const published = magazines.filter(m => !m.comingSoon && typeof m.totalPages === 'number');
-  const totalDigitizedPages = published.reduce((sum, m) => sum + m.totalPages, 0);
+  const published = magazines.filter(m => !m.comingSoon);
 
   return (
     <div className="home-page">
@@ -31,10 +30,6 @@ export default function Magazines() {
                 <div className="masthead-stat">
                   <span className="masthead-stat-value">{published.length}</span>
                   <span className="masthead-stat-label">Editions</span>
-                </div>
-                <div className="masthead-stat">
-                  <span className="masthead-stat-value">{totalDigitizedPages}</span>
-                  <span className="masthead-stat-label">Pages</span>
                 </div>
               </div>
             </div>
