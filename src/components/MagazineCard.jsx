@@ -2,52 +2,75 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import './Home.css';
 
-export default function MagazineCard({ magazine }) {
+export default function MagazineCard({ magazine, editionIndex, totalEditions }) {
   const isComingSoon = magazine.comingSoon;
+  const issueNumber =
+    typeof editionIndex === 'number' && typeof totalEditions === 'number'
+      ? String(totalEditions - editionIndex).padStart(2, '0')
+      : null;
 
   return (
-    <div className={`magazine-card ${isComingSoon ? 'coming-soon' : ''}`}>
+    <article className={`magazine-card ${isComingSoon ? 'coming-soon' : ''}`}>
+      <div className="card-meta-top">
+        <span>{issueNumber ? `Vol. ${issueNumber} · ${magazine.year}` : magazine.year}</span>
+        {magazine.featured ? (
+          <span className="card-badge-current">Current</span>
+        ) : (
+          <span>{magazine.totalPages} Pages</span>
+        )}
+      </div>
+
       {isComingSoon ? (
         <div className="card-image-wrapper">
-          <img 
-            src={magazine.coverImage} 
-            alt={`${magazine.title} Cover`} 
-            className="card-image blurred-cover" 
-            loading="lazy" 
+          <img
+            src={magazine.coverImage}
+            alt={`${magazine.title} Cover`}
+            className="card-image blurred-cover"
+            width="1241"
+            height="1754"
+            loading="lazy"
           />
           <div className="coming-soon-overlay">
-            <span className="coming-soon-badge">COMING SOON</span>
+            <span className="coming-soon-badge">Coming Soon</span>
           </div>
         </div>
       ) : (
         <Link to={magazine.path} className="card-image-link" tabIndex={-1} aria-hidden="true">
           <div className="card-image-wrapper">
-            <img 
-              src={magazine.coverImage} 
-              alt={`${magazine.title} Cover`} 
-              className="card-image" 
-              loading="lazy" 
+            <img
+              src={magazine.coverImage}
+              alt={`${magazine.title} Cover`}
+              className="card-image"
+              width="1241"
+              height="1754"
+              loading="lazy"
             />
           </div>
         </Link>
       )}
+
       <div className="card-content">
-        <h4 className="card-title">
+        <h3 className="card-title">
           {isComingSoon ? (
             magazine.title
           ) : (
-            <Link to={magazine.path} style={{ color: 'inherit', textDecoration: 'none' }}>
-              {magazine.title}
+            <Link to={magazine.path}>{magazine.title}</Link>
+          )}
+        </h3>
+        <p className="card-year">
+          {magazine.subtitle} · {magazine.totalPages} Pages
+        </p>
+
+        <div className="card-action-row">
+          {isComingSoon ? (
+            <span className="card-status-upcoming">Forthcoming Edition</span>
+          ) : (
+            <Link to={magazine.path} className="editorial-link">
+              Read Edition <span aria-hidden="true">→</span>
             </Link>
           )}
-        </h4>
-        <p className="card-year">{magazine.year} • {magazine.totalPages} Pages</p>
-        {isComingSoon ? (
-          <span className="btn-secondary card-btn coming-soon-btn">Coming Soon</span>
-        ) : (
-          <Link to={magazine.path} className="btn-secondary card-btn">Read Now</Link>
-        )}
+        </div>
       </div>
-    </div>
+    </article>
   );
 }

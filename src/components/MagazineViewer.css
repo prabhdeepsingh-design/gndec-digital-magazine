@@ -1,5 +1,5 @@
 /* ============================================================
-   MAGAZINE VIEWER — Stage 1 & 3
+   MAGAZINE VIEWER — Editorial Reading Room
    ============================================================ */
 
 .magazine-viewer {
@@ -9,9 +9,9 @@
     width: 100%;
     height: 100vh; /* Fallback */
     height: 100dvh;
-    background-color: #1a1a1a;
+    background-color: var(--color-viewer-bg, #171415);
     box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans, 'DM Sans', sans-serif);
     overflow: hidden;
 }
 
@@ -21,32 +21,49 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 24px;
-    background-color: rgba(26, 26, 26, 0.95);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    gap: 16px;
+    padding: 14px 28px;
+    background-color: var(--color-viewer-surface, #201C1D);
+    border-bottom: 1px solid var(--color-viewer-border, rgba(250, 249, 246, 0.12));
     z-index: 10;
 }
 
+.viewer-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
 .viewer-identity h2 {
-    color: #ffffff;
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin: 0 0 2px 0;
+    font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+    color: var(--color-ivory, #FAF9F6);
+    font-size: 1.45rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .viewer-subtitle {
-    color: #9ca3af;
-    font-size: 0.8rem;
+    color: rgba(250, 249, 246, 0.58);
+    font-size: 0.65rem;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.2em;
 }
 
 .viewer-top-actions {
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
 }
 
-/* ── viewport ─────────────────────────────────────────────── */
+/* ── Viewport ────────────────────────────────────────────── */
 .magazine-viewport {
     width: 100%;
     flex: 1;
@@ -55,7 +72,7 @@
     align-items: center;
     overflow: hidden;
     min-height: 0;
-    padding: 16px;
+    padding: 20px 16px;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
@@ -67,18 +84,16 @@
     background: transparent;
     width: 100%;
     height: 100%;
-    /* Apply drop shadow to the actual page boundaries */
-    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
+    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.5));
 }
 
 .magazine-page {
-    background-color: white;
+    background-color: #ffffff;
     overflow: hidden;
     /* Fix for StPageFlip 1px spine gap during backward flip */
-    box-shadow: inset -1px 0 0 white, inset 1px 0 0 white;
+    box-shadow: inset -1px 0 0 #ffffff, inset 1px 0 0 #ffffff;
 }
 
-/* Ensure the stf__item wrapper does not show a gap during hard flip */
 .stf__item {
     backface-visibility: hidden;
 }
@@ -88,11 +103,11 @@
     height: 100%;
     object-fit: contain;
     display: block;
-    background-color: white;
+    background-color: #ffffff;
     -webkit-user-drag: none;
 }
 
-/* ── controls bar ─────────────────────────────────────────── */
+/* ── Controls Bar ────────────────────────────────────────── */
 .magazine-controls {
     flex-shrink: 0;
     width: 100%;
@@ -101,66 +116,72 @@
     justify-content: center;
     align-items: center;
     gap: 20px;
-    padding: 16px 24px;
-    background-color: rgba(26, 26, 26, 0.95);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    color: #e0e0e0;
+    padding: 14px 28px;
+    background-color: var(--color-viewer-surface, #201C1D);
+    border-top: 1px solid var(--color-viewer-border, rgba(250, 249, 246, 0.12));
+    color: var(--color-ivory, #FAF9F6);
 }
 
 .control-group {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .control-btn {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #e0e0e0;
-    padding: 8px 18px;
-    border-radius: 20px;
+    background: rgba(250, 249, 246, 0.06);
+    border: 1px solid rgba(250, 249, 246, 0.18);
+    color: rgba(250, 249, 246, 0.92);
+    padding: 7px 16px;
+    border-radius: 2px;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s, opacity 0.2s;
-    font-size: 13px;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s;
+    font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     touch-action: manipulation;
+    white-space: nowrap;
 }
 
 .control-btn:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.5);
-    color: #fff;
+    background: var(--color-burgundy, #651421);
+    border-color: var(--color-burgundy-muted, #8C3947);
+    color: #ffffff;
 }
 
 .control-btn:disabled {
-    opacity: 0.4;
+    opacity: 0.35;
     cursor: not-allowed;
 }
 
-.control-btn:focus-visible, .page-input:focus-visible {
-    outline: 2px solid #4a9eff;
+.control-btn:focus-visible,
+.page-input:focus-visible {
+    outline: 2px solid #D6A5AE;
     outline-offset: 2px;
 }
 
 .btn-exit {
     background: transparent;
-    border-color: rgba(255, 255, 255, 0.3);
+    border-color: rgba(250, 249, 246, 0.28);
 }
 
 .zoom-btn {
-    padding: 8px 12px;
-    font-size: 14px;
+    padding: 7px 12px;
+    font-size: 0.85rem;
+    min-width: 34px;
 }
 
 .zoom-level {
-    font-size: 13px;
+    font-size: 0.75rem;
     font-weight: 600;
-    min-width: 45px;
+    letter-spacing: 0.06em;
+    color: rgba(250, 249, 246, 0.82);
+    min-width: 44px;
     text-align: center;
     display: inline-block;
 }
@@ -170,44 +191,53 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 14px;
+    font-size: 0.8rem;
     font-weight: 500;
 }
 
 .page-input {
     width: 50px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
+    background: rgba(250, 249, 246, 0.08);
+    border: 1px solid rgba(250, 249, 246, 0.2);
+    color: var(--color-ivory, #FAF9F6);
     padding: 6px 4px;
     text-align: center;
-    border-radius: 4px;
+    border-radius: 2px;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 0.82rem;
     font-weight: 600;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, background 0.2s;
 }
 
 .page-input:focus {
-    border-color: #4a9eff;
-    background: rgba(255, 255, 255, 0.15);
+    border-color: #D6A5AE;
+    background: rgba(250, 249, 246, 0.14);
 }
 
-/* Remove number input spinners */
 .page-input::-webkit-outer-spin-button,
 .page-input::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
+
 .page-input[type=number] {
     appearance: textfield;
 }
 
 .page-total {
-    color: #9ca3af;
+    color: rgba(250, 249, 246, 0.56);
+    font-size: 0.78rem;
 }
 
-/* ── Accessibility ────────────────────────────────────────── */
+.viewer-shortcuts-hint {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250, 249, 246, 0.42);
+    margin-left: 8px;
+}
+
+/* ── Accessibility ───────────────────────────────────────── */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -220,38 +250,53 @@
     border-width: 0;
 }
 
-/* ── Responsive ───────────────────────────────────────────── */
-@media (max-width: 600px) {
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .viewer-shortcuts-hint {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
     .viewer-top-bar {
-        padding: 12px 16px;
+        padding: 12px 14px;
     }
-    
+
     .viewer-identity h2 {
-        font-size: 0.95rem;
+        font-size: 1.15rem;
     }
-    
+
     .viewer-subtitle {
-        font-size: 0.7rem;
+        font-size: 0.58rem;
+        letter-spacing: 0.14em;
     }
-    
+
+    .viewer-top-actions {
+        gap: 6px;
+    }
+
+    .viewer-hide-mobile {
+        display: none;
+    }
+
     .magazine-controls {
-        padding: 12px 16px;
-        gap: 12px;
+        padding: 10px 12px;
+        gap: 10px;
         flex-direction: column;
     }
 
     .control-group {
         width: 100%;
         justify-content: center;
+        gap: 8px;
     }
-    
+
     .control-btn {
-        padding: 8px 12px;
-        font-size: 12px;
+        padding: 7px 12px;
+        font-size: 0.68rem;
     }
-    
+
     .page-input {
-        width: 40px;
+        width: 42px;
     }
 }
-

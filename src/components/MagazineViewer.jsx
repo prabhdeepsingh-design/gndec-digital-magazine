@@ -430,11 +430,14 @@ export default function MagazineViewer({ magazine }) {
                     <span className="viewer-subtitle">{magazine.subtitle}</span>
                 </div>
                 <div className="viewer-top-actions">
-                    <button onClick={toggleFullscreen} className="control-btn" aria-label="Toggle Fullscreen">
+                    <button onClick={toggleFullscreen} className="control-btn viewer-hide-mobile" aria-label="Toggle Fullscreen">
                         {isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
                     </button>
+                    <Link to="/magazines" className="control-btn btn-exit" aria-label="Return to Archive">
+                        Archive
+                    </Link>
                     <Link to="/" className="control-btn btn-exit" aria-label="Return to Home">
-                        Exit to Home
+                        Home
                     </Link>
                 </div>
             </div>
@@ -501,6 +504,8 @@ export default function MagazineViewer({ magazine }) {
                     <button onClick={toggleReadMode} className="control-btn" aria-label="Reading mode">Read</button>
                     <button onClick={resetZoom} className="control-btn" aria-label="Reset zoom" disabled={zoomUI === 1}>Reset</button>
                 </div>
+
+                <span className="viewer-shortcuts-hint" aria-hidden="true">← → Turn · +/− Zoom · 0 Reset</span>
             </div>
         </div>
     );

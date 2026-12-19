@@ -1,122 +1,149 @@
-/* DigitalTeam.css - Consistent with Home.css styling */
+/* ============================================================
+   DigitalTeam.css — Editorial Gallery & Statements Layout
+   ============================================================ */
 
 .digital-team-main {
-  background-color: #f9fafb;
-  min-height: calc(100vh - 80px); /* accounting for header approx */
+  background-color: var(--color-ivory);
+}
+
+.team-statements-section {
+  padding: 72px 0;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.team-statements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px;
+}
+
+.team-statement {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 1px solid var(--color-border-strong);
+  padding-top: 24px;
+}
+
+.team-statement-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-charcoal);
+  margin: 0;
+}
+
+.team-statement-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-ink-soft);
+  max-width: 56ch;
+  margin: 0;
 }
 
 .digital-team-section {
-  padding: 60px 0;
-}
-
-.team-header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.team-title {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: #111827;
-  letter-spacing: -0.025em;
-  margin-bottom: 12px;
-}
-
-.team-subtitle {
-  font-size: 1.125rem;
-  color: #4b5563;
-  max-width: 600px;
-  margin: 0 auto;
+  padding: 88px 0 96px;
+  background-color: var(--color-ivory);
 }
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-  max-width: 1000px;
-  margin: 0 auto 48px auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 36px;
 }
 
 .team-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  background-color: #ffffff;
-  border-radius: 4px;
-  padding: 24px 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  border: 1px solid #e5e7eb;
-  border-bottom: 3px solid #e5e7eb; /* Subtle editorial accent */
-  transition: transform 0.2s, box-shadow 0.2s;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border-strong);
+  transition: border-color 0.25s var(--ease-editorial);
 }
 
 .team-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
-  border-bottom-color: #d1d5db;
+  border-bottom-color: var(--color-burgundy);
+}
+
+.team-card-index {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-burgundy);
+  margin-bottom: 12px;
 }
 
 .team-image-wrapper {
   width: 100%;
-  aspect-ratio: 3 / 4;
-  border-radius: 4px;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  margin-bottom: 20px;
-  background-color: #f3f4f6;
-  border: 1px solid #f3f4f6;
+  background-color: var(--color-beige);
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-photo);
+  margin-bottom: 22px;
 }
 
 .team-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
   display: block;
+  transition: transform 0.6s var(--ease-editorial);
+}
+
+.team-card:hover .team-image {
+  transform: scale(1.025);
 }
 
 .team-name {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #111827;
-  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  color: var(--color-charcoal);
+  line-height: 1.2;
   margin: 0;
-  letter-spacing: -0.01em;
 }
 
-.team-footer {
+.team-closing {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--color-muted);
   text-align: center;
-  font-size: 0.95rem;
-  color: #6b7280;
+  margin: 64px 0 0 0;
   padding-top: 32px;
-  border-top: 1px solid #e5e7eb;
-  max-width: 600px;
-  margin: 0 auto;
+  border-top: 1px solid var(--color-border);
 }
 
-/* Responsive */
+/* ── Responsive ──────────────────────────────────────────── */
 @media (max-width: 900px) {
+  .team-statements-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
   .team-grid {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 700px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 28px;
   }
 }
 
 @media (max-width: 600px) {
+  .team-statements-section {
+    padding: 56px 0;
+  }
+
   .digital-team-section {
-    padding: 40px 0;
+    padding: 56px 0 72px;
   }
-  
-  .team-title {
-    font-size: 2rem;
-  }
-  
+
   .team-grid {
     grid-template-columns: 1fr;
-    max-width: 320px;
-  }
-  
-  .team-image-wrapper {
-    max-width: 260px;
-    margin-left: auto;
-    margin-right: auto;
+    max-width: 360px;
+    margin: 0 auto;
+    gap: 44px;
   }
 }
